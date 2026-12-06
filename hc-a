@@ -435,10 +435,12 @@ tab_() {
   fi
 
   local payload got tab term sname
+  # Agents work in background tabs: keep the person's shown space, selected tab and keyboard
+  # focus (tab.new shows new tabs at once otherwise). The tab is appended last in its space.
   payload=$(jq -nc --arg space "$sid" --arg name "$name" --arg folder "$folder" \
       --arg task "$task" --arg mod "$mod" --argjson argv "${argv:-null}" \
       --argjson props "${props:-null}" '
-      {space: $space}
+      {space: $space, focus: false}
       + (if $name   != "" then {name: $name} else {} end)
       + (if $folder != "" then {folder: $folder} else {} end)
       + (if $argv   != null then {argv: $argv} else {} end)
